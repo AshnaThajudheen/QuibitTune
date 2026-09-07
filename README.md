@@ -81,7 +81,7 @@ QubitTune/
 
 **In Development**
 
-This project is being developed as a main project for **B.Tech CSE (AI), S7**. The current work focuses on implementing the QEA-based optimization framework, integrating it with deep learning models, and conducting comparative experiments.  
+This project is being developed as a main project for **B.Tech CSE (AI)**. The current work focuses on implementing the QEA-based optimization framework, integrating it with deep learning models, and conducting comparative experiments.  
 
 ## 👥 Team
 
