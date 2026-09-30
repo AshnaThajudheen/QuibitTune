@@ -1,0 +1,341 @@
+{
+  "method": "random_search",
+  "seed": 42,
+  "evaluations": 10,
+  "epochs": 1,
+  "train_samples": 800,
+  "val_samples": 200,
+  "best_accuracy": 0.8199999928474426,
+  "best_config": {
+    "learning_rate": 0.00018478497974222906,
+    "batch_size": 32,
+    "optimizer": "RMSprop",
+    "dropout": 0.0,
+    "weight_decay": 0.0001,
+    "depth": 2,
+    "width": 256
+  },
+  "elapsed_seconds": 39.95716118812561,
+  "trials": [
+    {
+      "evaluation": 1,
+      "validation_accuracy": 0.20499999821186066,
+      "elapsed_seconds": 11.571225643157959,
+      "bits": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "config": {
+        "learning_rate": 0.000630957344480193,
+        "batch_size": 64,
+        "optimizer": "SGD",
+        "dropout": 0.0,
+        "weight_decay": 0.001,
+        "depth": 5,
+        "width": 256
+      }
+    },
+    {
+      "evaluation": 2,
+      "validation_accuracy": 0.07999999821186066,
+      "elapsed_seconds": 12.135992765426636,
+      "bits": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "config": {
+        "learning_rate": 0.002154434690031882,
+        "batch_size": 128,
+        "optimizer": "SGD",
+        "dropout": 0.5,
+        "weight_decay": 1e-05,
+        "depth": 4,
+        "width": 32
+      }
+    },
+    {
+      "evaluation": 3,
+      "validation_accuracy": 0.11500000208616257,
+      "elapsed_seconds": 13.390248775482178,
+      "bits": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "config": {
+        "learning_rate": 0.000630957344480193,
+        "batch_size": 256,
+        "optimizer": "SGD",
+        "dropout": 0.1,
+        "weight_decay": 0.0001,
+        "depth": 3,
+        "width": 64
+      }
+    },
+    {
+      "evaluation": 4,
+      "validation_accuracy": 0.14000000059604645,
+      "elapsed_seconds": 14.74653959274292,
+      "bits": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "config": {
+        "learning_rate": 0.007356422544596414,
+        "batch_size": 32,
+        "optimizer": "Adam",
+        "dropout": 0.25,
+        "weight_decay": 0.001,
+        "depth": 5,
+        "width": 64
+      }
+    },
+    {
+      "evaluation": 5,
+      "validation_accuracy": 0.8199999928474426,
+      "elapsed_seconds": 21.294490337371826,
+      "bits": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "config": {
+        "learning_rate": 0.00018478497974222906,
+        "batch_size": 32,
+        "optimizer": "RMSprop",
+        "dropout": 0.0,
+        "weight_decay": 0.0001,
+        "depth": 2,
+        "width": 256
+      }
+    },
+    {
+      "evaluation": 6,
+      "validation_accuracy": 0.38499999046325684,
+      "elapsed_seconds": 24.802327394485474,
+      "bits": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "config": {
+        "learning_rate": 0.001584893192461114,
+        "batch_size": 256,
+        "optimizer": "Adam",
+        "dropout": 0.5,
+        "weight_decay": 1e-05,
+        "depth": 4,
+        "width": 128
+      }
+    },
+    {
+      "evaluation": 7,
+      "validation_accuracy": 0.24500000476837158,
+      "elapsed_seconds": 26.13503861427307,
+      "bits": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "config": {
+        "learning_rate": 0.000630957344480193,
+        "batch_size": 128,
+        "optimizer": "RMSprop",
+        "dropout": 0.5,
+        "weight_decay": 0.001,
+        "depth": 3,
+        "width": 64
+      }
+    },
+    {
+      "evaluation": 8,
+      "validation_accuracy": 0.6800000071525574,
+      "elapsed_seconds": 27.6885347366333,
+      "bits": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "config": {
+        "learning_rate": 0.0029286445646252374,
+        "batch_size": 32,
+        "optimizer": "Adam",
+        "dropout": 0.1,
+        "weight_decay": 0.0001,
+        "depth": 5,
+        "width": 64
+      }
+    },
+    {
+      "evaluation": 9,
+      "validation_accuracy": 0.45500001311302185,
+      "elapsed_seconds": 28.213851928710938,
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "config": {
+        "learning_rate": 0.01,
+        "batch_size": 64,
+        "optimizer": "RMSprop",
+        "dropout": 0.25,
+        "weight_decay": 0.0,
+        "depth": 4,
+        "width": 32
+      }
+    },
+    {
+      "evaluation": 10,
+      "validation_accuracy": 0.2150000035762787,
+      "elapsed_seconds": 39.95716118812561,
+      "bits": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "config": {
+        "learning_rate": 0.003981071705534973,
+        "batch_size": 128,
+        "optimizer": "RMSprop",
+        "dropout": 0.25,
+        "weight_decay": 1e-05,
+        "depth": 3,
+        "width": 256
+      }
+    }
+  ]
+}
