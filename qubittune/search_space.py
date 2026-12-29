@@ -59,10 +59,10 @@ DEPTH_VALUES = (
 )
 
 WIDTH_VALUES = (
+    8,
+    16,
     32,
     64,
-    128,
-    256,
 )
 
 

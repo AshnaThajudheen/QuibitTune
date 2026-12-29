@@ -1,7 +1,44 @@
-.venv/
+# Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Datasets (too large for GitHub; share them separately)
 data/
+BRAIN_TUMOR_MRI/
+Training/
+Testing/
+unsw*/
+*.zip
+
+# Trained models and checkpoints
+*.pt
+*.pth
+*.onnx
 checkpoints/
-results/
-*.log
+
+# Experiment output: keep only the small baseline summaries
+results/*
+!results/baselines/
+baseline_*.csv
+trials_seed*.csv
+summary_seed*.csv
+mri_summary_seed*.csv
+comparison.png
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

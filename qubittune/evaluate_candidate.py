@@ -4,7 +4,8 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from qubittune.model import SimpleCNN
+from qubittune.model import MLP, SimpleCNN
+from qubittune.reproducibility import get_device, set_seed
 
 
 def evaluate_candidate(
@@ -15,16 +16,21 @@ def evaluate_candidate(
     y_val,
     epochs=1,
     seed=42,
+    kind="cnn",
+    test=None,
 ):
     """Train one configuration and return its validation accuracy."""
 
-    torch.manual_seed(seed)
+    set_seed(seed)
+    device = get_device()
 
-    model = SimpleCNN(
+    model = {"cnn": SimpleCNN, "mlp": MLP}[kind](
         depth=config["depth"],
         width=config["width"],
         dropout=config["dropout"],
-    )
+        channels_in=x_train.shape[1],
+        size=x_train.shape[2],
+    ).to(device)
 
     if config["optimizer"] == "Adam":
         optimizer = torch.optim.Adam(
@@ -69,6 +75,8 @@ def evaluate_candidate(
 
         for images, labels in train_loader:
 
+            images, labels = images.to(device), labels.to(device)
+
             optimizer.zero_grad()
 
             outputs = model(images)
@@ -84,14 +92,16 @@ def evaluate_candidate(
 
     model.eval()
 
-    with torch.no_grad():
+    def accuracy(x, y):
+        correct = 0
+        with torch.no_grad():
+            for images, labels in zip(x.split(512), y.split(512)):
+                predictions = model(images.to(device)).argmax(dim=1)
+                correct += (predictions.cpu() == labels).sum().item()
+        return correct / len(y)
 
-        outputs = model(x_val)
+    # With `test`, also score the held-out set (final model only).
+    if test is not None:
+        return accuracy(x_val, y_val), accuracy(*test)
 
-        predictions = outputs.argmax(dim=1)
-
-        accuracy = (
-            predictions == y_val
-        ).float().mean().item()
-
-    return accuracy
+    return accuracy(x_val, y_val)
