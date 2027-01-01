@@ -17,7 +17,7 @@ env/
 Thumbs.db
 
 # Datasets and saved models: too big for Git, download them instead
-/data/
+
 *.pt
 results/last_job.log
 # Large ConceptNet dataset

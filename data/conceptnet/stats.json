@@ -1,0 +1,59 @@
+{
+  "settings": {
+    "source": "conceptnet-assertions-5.7.0.csv.gz",
+    "out": "data/conceptnet",
+    "min_weight": 1.0,
+    "k": 5,
+    "frac": 0.1,
+    "seed": 0
+  },
+  "triples": 71692,
+  "entities": 9874,
+  "splits": {
+    "train": 57353,
+    "valid": 7170,
+    "test": 7169
+  },
+  "relations": [
+    [
+      "IsA",
+      23763
+    ],
+    [
+      "AtLocation",
+      12826
+    ],
+    [
+      "UsedFor",
+      10657
+    ],
+    [
+      "HasSubevent",
+      7110
+    ],
+    [
+      "HasPrerequisite",
+      6403
+    ],
+    [
+      "Causes",
+      5559
+    ],
+    [
+      "PartOf",
+      2193
+    ],
+    [
+      "CapableOf",
+      1678
+    ],
+    [
+      "HasProperty",
+      1270
+    ],
+    [
+      "MadeOf",
+      233
+    ]
+  ]
+}
