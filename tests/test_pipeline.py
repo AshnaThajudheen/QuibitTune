@@ -27,4 +27,4 @@ def test_mlp_on_colour_images():
 def test_every_method_runs():
     for method in METHODS:
         result = search(method, lambda c, e: c["learning_rate"], 4, 2)
-        assert result["evaluations"] == (12 if method == "qea_staged" else 8)
+        assert result["evaluations"] == (14 if method.endswith("halving") else 8)
