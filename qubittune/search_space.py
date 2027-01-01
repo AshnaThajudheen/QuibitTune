@@ -141,3 +141,47 @@ def decode(bits):
         "depth": depth,
         "width": width,
     }
+
+
+NAMES = ("learning_rate", "batch_size", "optimizer", "dropout", "weight_decay",
+         "depth", "width")
+
+# Every other workload lists its choices here. The number of choices must be
+# 2, 4, 8 or 16, because k bits can name exactly 2^k things.
+LEARNING_RATES = tuple(10 ** (-4 + 2 * i / 15) for i in range(16))
+COMMON = {"learning_rate": LEARNING_RATES, "optimizer": OPTIMIZERS,
+          "dropout": DROPOUT_VALUES, "weight_decay": WEIGHT_DECAY_VALUES}
+SPACES = {
+    "tabular": {**COMMON, "batch_size": (128, 256, 512, 1024), "depth": (1, 2, 3, 4),
+                "width": (32, 64, 128, 256)},
+    "lstm": {**COMMON, "batch_size": (128, 256, 512, 1024), "kernel": (3, 5),
+             "layers": (1, 2), "hidden": (32, 64, 128, 256)},
+    "mri": {**COMMON, "batch_size": (16, 32, 64, 128), "kernel": (3, 5),
+            "activation": ("relu", "gelu"), "width": (8, 16, 32, 64)},
+    "resnet": {**COMMON, "batch_size": (16, 32, 64, 128),
+               "trained_part": ("last block", "all layers"), "flip": (False, True)},
+    "kg": {"learning_rate": tuple(10 ** (-4 + 3 * i / 15) for i in range(16)),
+           "model": ("distmult", "complex", "transe", "rotate"),
+           "dim": (32, 64, 128, 256), "batch_size": (256, 512, 1024, 2048),
+           "negatives": (1, 8, 32, 64), "regularization": (0.0, 1e-6, 1e-4, 1e-2),
+           "optimizer": ("Adam", "Adagrad"), "loss": ("softplus", "margin")},
+}
+
+
+def bits_needed(choices):
+    n = len(choices)
+    if n < 2 or n & (n - 1):
+        raise ValueError(f"need 2, 4, 8 or 16 choices, got {n}")
+    return n.bit_length() - 1
+
+
+def decode_choices(bits, choices):
+    """Decode bits with one of the lists in SPACES."""
+    widths = [bits_needed(c) for c in choices.values()]
+    if len(bits) != sum(widths):
+        raise ValueError(f"Expected {sum(widths)} bits, received {len(bits)}")
+    config, start = {}, 0
+    for (name, values), width in zip(choices.items(), widths):
+        config[name] = values[_read_integer(bits, start, width)]
+        start += width
+    return config
