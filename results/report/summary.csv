@@ -1,0 +1,11 @@
+﻿Workload,Settings,Method,Seeds,Metric,Best validation,Test,Epochs trained,Minutes,p against QIEA
+fashion-cnn,4-12-1-5000-5000-10,Grid,3,accuracy,0.8261 ± 0.0062,0.9083 ± 0.0070,48,0.6,
+fashion-cnn,4-12-1-5000-5000-10,QIEA,3,accuracy,0.8307 ± 0.0073,0.9000 ± 0.0191,48,0.6,
+fashion-cnn,4-12-1-5000-5000-10,Random,3,accuracy,0.8013 ± 0.0165,0.8985 ± 0.0075,48,0.5,
+fashion-cnn,4-12-1-5000-5000-10,TPE,3,accuracy,0.8362 ± 0.0030,0.9021 ± 0.0034,48,0.6,
+mnist-cnn,4-12-1-5000-5000-10,Grid,3,accuracy,0.9582 ± 0.0016,0.9899 ± 0.0014,48,0.6,
+mnist-cnn,4-12-1-5000-5000-10,QIEA,3,accuracy,0.9612 ± 0.0029,0.9885 ± 0.0012,48,0.6,
+mnist-cnn,4-12-1-5000-5000-10,Random,3,accuracy,0.9447 ± 0.0140,0.9900 ± 0.0016,48,0.5,
+mnist-cnn,4-12-1-5000-5000-10,TPE,3,accuracy,0.9629 ± 0.0029,0.9880 ± 0.0065,48,0.6,
+mnist-cnn,4-3-1-5000-1000-0,QIEA,1,accuracy,0.9410,not tested,12,2.4,
+mnist-cnn,4-3-1-5000-1000-0,Random,1,accuracy,0.9580,not tested,12,4.3,
