@@ -77,7 +77,7 @@ def load_workload(dataset, kind, train_samples, val_samples, seed, final=False):
     """
     if dataset in DATASETS:
         if final:
-            train_samples, val_samples = 50000, 10000
+                        train_samples, val_samples = (40000 if dataset == "cifar10" else 50000), 10000
         parts = load_data(dataset, train_samples, val_samples, seed)
         data = dict(zip(("x_train", "y_train", "x_val", "y_val"), parts))
         data["classes"] = CLASS_NAMES.get(dataset, [str(i) for i in range(10)])
