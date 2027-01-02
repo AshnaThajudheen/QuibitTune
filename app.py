@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from qubittune.experiment import WORKLOADS
+from qubittune.workloads import WORKLOADS
 from qubittune.search import METHODS
 
 ROOT = Path(__file__).resolve().parent
@@ -20,11 +20,11 @@ COLUMNS = ["val_f1", "test_accuracy", "test_precision", "test_recall", "test_f1"
 def baseline_section():
     """UNSW-NB15 and Brain Tumor MRI results written by baselines.py."""
     st.header("UNSW-NB15 and Brain Tumor MRI baselines")
-    st.caption("Put one summary CSV per seed in results/baselines/unsw or "
-               "results/baselines/mri, or upload them here.")
+    st.caption("Put one summary CSV per seed in results/baseline/unsw or "
+               "results/baseline/mri, or upload them here.")
     for name, folder in (("UNSW-NB15", "unsw"), ("Brain Tumor MRI", "mri")):
         st.subheader(name)
-        files = sorted((ROOT / "results" / "baselines" / folder).glob("*.csv"))
+        files = sorted((ROOT / "results" / "baseline" / folder).glob("*.csv"))
         sources = [(f.name, f.read_bytes()) for f in files]
         sources += [(u.name, u.getvalue()) for u in st.file_uploader(
             f"{name} summary CSVs", type="csv", accept_multiple_files=True,
@@ -59,7 +59,7 @@ st.caption("Quantum-inspired (classical) hyperparameter optimization")
 with st.sidebar:
     workloads = st.multiselect("Workloads", list(WORKLOADS), ["mnist-cnn"])
     methods = st.multiselect("Methods", METHODS, ["qea", "random"])
-    seeds = st.text_input("Seeds (space separated)", "42")
+    seeds = st.text_input("Seeds (space separated)", "1")
     population = st.number_input("Population", 2, 20, 4)
     generations = st.number_input("Generations", 1, 50, 3)
     epochs = st.number_input("Epochs per trial", 1, 20, 1)
